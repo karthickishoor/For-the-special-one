@@ -4,7 +4,7 @@ import { personalization } from '../config/personalization';
 export function useAmbientAudio() {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [enabled, setEnabled] = useState(false);
-  const [volume, setVolume] = useState(0.24);
+  const [volume, setVolume] = useState(0.7);
 
   const toggle = useCallback(async () => {
     if (!audio.current) {
@@ -20,9 +20,9 @@ export function useAmbientAudio() {
       return;
     }
 
+    setEnabled(true);
     try {
       await audio.current.play();
-      setEnabled(true);
     } catch {
       setEnabled(false);
     }

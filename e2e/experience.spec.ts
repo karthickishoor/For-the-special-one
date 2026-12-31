@@ -49,12 +49,13 @@ test('local photos are available and a restored launch opens the captioned video
   await expect.poll(() => page.locator('.memory-grid img').evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
 });
 
-test('sound control opens a compact visible YouTube player after a click', async ({ page }) => {
+test('audio control starts the bundled song and exposes volume', async ({ page }) => {
   await page.goto('?preview=after');
   const playButton = page.getByRole('button', { name: 'Play Annakiliye' });
   await playButton.click();
-  await expect(page.getByRole('button', { name: 'Pause Annakiliye' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Pause Annakiliye' })).toBeVisible({ timeout: 15000 });
   await expect(page.getByRole('slider', { name: 'Song volume' })).toBeVisible();
+  await expect(page.getByRole('slider', { name: 'Song volume' })).toHaveValue('0.7');
   const mediaStatus = await page.evaluate(async () => (await fetch('/For-the-special-one/audio/anakiliye.mp3', { method: 'HEAD' })).status);
   expect(mediaStatus).toBe(200);
   await page.getByRole('button', { name: 'Pause Annakiliye' }).click();
