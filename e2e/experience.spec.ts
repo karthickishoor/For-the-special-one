@@ -28,6 +28,27 @@ test('post-New-Year preview never shows countdown and lights immediately', async
   expect(saved.launched).toBe(true);
 });
 
+test('local photos are available and a restored launch opens the captioned video', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    localStorage.setItem('for-you-2027-experience', JSON.stringify({
+      wishes: { forMyself: '', for2027: '', forUs: '', message: '' },
+      wishesPlaced: true,
+      lanternLit: true,
+      launched: true
+    }));
+  });
+  await page.goto('?preview=after');
+  await page.getByRole('button', { name: 'Enter My Little World' }).click();
+  await expect(page.getByRole('heading', { name: 'Happy New Year kuttyyy' })).toBeVisible();
+  await expect(page.locator('video')).toHaveAttribute('src', /video\/new-year-surprise\.mp4/);
+  await expect(page.locator('video')).toHaveJSProperty('muted', true);
+  await page.getByRole('button', { name: 'Close New Year video' }).click();
+  await page.getByRole('button', { name: 'Memories' }).click();
+  await expect(page.locator('.memory-grid img')).toHaveCount(5);
+  await expect.poll(() => page.locator('.memory-grid img').evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+});
+
 test('layout has no horizontal overflow across supported viewport widths', async ({ page }) => {
   for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) {
     await page.setViewportSize({ width, height });

@@ -10,12 +10,12 @@ export default function GalleryDialog({ open, images, onClose }: { open: boolean
         <button className="icon-button dialog-close" type="button" onClick={onClose} aria-label="Close memories"><X size={18} /></button>
         <div className="eyebrow">Little pieces of our story</div>
         <h2 id="gallery-title">Our memory gallery</h2>
-        {images.length ? <div className="memory-grid">{images.map((src) => <button key={src} className="memory-image-button" type="button" onClick={() => setSelectedImage(src)} aria-label="View memory full screen"><img src={src} alt="A shared memory" loading="lazy" /></button>)}</div> : <div className="gallery-empty"><span aria-hidden="true">✳</span><p>Your favorite moments will live here.</p><small>Add image paths to <code>personalization.ts</code> when you’re ready.</small></div>}
+        {images.length ? <div className="memory-grid">{images.map((src, index) => <button key={src} className="memory-image-button" type="button" onClick={() => setSelectedImage(src)} aria-label={`View memory ${index + 1} full screen`}><img src={`${import.meta.env.BASE_URL}${src}`} alt={`Shared memory ${index + 1}`} loading="lazy" /></button>)}</div> : <div className="gallery-empty"><span aria-hidden="true">✳</span><p>Your favorite moments will live here.</p><small>Add image paths to <code>personalization.ts</code> when you’re ready.</small></div>}
       </motion.section>
     </motion.div>}
     {selectedImage && <motion.div className="image-viewer" role="dialog" aria-modal="true" aria-label="Full-screen memory" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedImage(null)}>
       <button className="icon-button image-viewer-close" type="button" aria-label="Close full-screen image" onClick={() => setSelectedImage(null)}><X size={18} /></button>
-      <img src={selectedImage} alt="A shared memory, full screen" />
+      <img src={`${import.meta.env.BASE_URL}${selectedImage}`} alt="A shared memory, full screen" />
     </motion.div>}
   </AnimatePresence>;
 }

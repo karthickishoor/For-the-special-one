@@ -12,6 +12,7 @@ const SkyScene = lazy(() => import('./scene/SkyScene'));
 const WishComposer = lazy(() => import('./components/WishComposer'));
 const LetterDialog = lazy(() => import('./components/LetterDialog'));
 const GalleryDialog = lazy(() => import('./components/GalleryDialog'));
+const VideoReveal = lazy(() => import('./components/VideoReveal'));
 
 function Countdown({ clock }: { clock: Clock }) {
   const [now, setNow] = useState(clock);
@@ -75,6 +76,7 @@ export default function App() {
   const [complimentIndex, setComplimentIndex] = useState(-1);
   const [surprise, setSurprise] = useState(false);
   const [wishFlight, setWishFlight] = useState(false);
+  const [videoDismissed, setVideoDismissed] = useState(false);
   const [clockPreview, setClockPreview] = useState('');
   const clockRef = useRef<Clock>(Date.now);
   const wishTimer = useRef<number | undefined>(undefined);
@@ -251,6 +253,12 @@ export default function App() {
       <WishComposer open={wishOpen} initial={wishes} onClose={() => setWishOpen(false)} onPlace={placeWishes} />
       <LetterDialog open={letterOpen} message={personalization.loveLetter} onClose={() => setLetterOpen(false)} />
       <GalleryDialog open={galleryOpen} images={personalization.galleryImages} onClose={() => setGalleryOpen(false)} />
+      {entered && celebration && !videoDismissed && <VideoReveal
+        open
+        src={`${import.meta.env.BASE_URL}${personalization.videoPath}`}
+        caption={personalization.videoCaption}
+        onClose={() => setVideoDismissed(true)}
+      />}
     </Suspense>
   </main>;
 }

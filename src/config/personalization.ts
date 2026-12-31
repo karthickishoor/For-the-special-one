@@ -19,6 +19,14 @@ export const personalization = {
   ],
   targetTimezone: 'Asia/Kolkata',
   targetNewYearIso: '2026-12-31T18:30:00.000Z',
-  galleryImages: [] as string[],
+  galleryImages: [
+    'memories/memory-01.jpeg',
+    'memories/memory-02.jpeg',
+    'memories/memory-03.jpeg',
+    'memories/memory-04.jpeg',
+    'memories/memory-05.jpeg'
+  ],
+  videoPath: 'video/new-year-surprise.mp4',
+  videoCaption: 'Happy New Year kuttyyy',
   audioSrc: '' as string
 } as const;
