@@ -45,10 +45,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .toolbar-button:hover, .icon-button:hover { color: #f1c994; }
 .audio-control { display: flex; align-items: center; gap: 8px; }
 .icon-button { width: 36px; height: 36px; border: 1px solid rgba(237, 222, 201, .2); border-radius: 50%; color: #e8dfd3; }
-.youtube-player-popover { position: fixed; z-index: 15; top: calc(env(safe-area-inset-top) + 72px); right: clamp(12px, 4vw, 36px); width: 216px; padding: 8px; border: 1px solid rgba(232, 205, 167, .3); background: rgba(15, 20, 36, .97); box-shadow: 0 18px 48px rgba(0, 0, 0, .45); }
-.youtube-player-heading { display: flex; align-items: center; justify-content: space-between; min-height: 28px; padding: 0 1px 5px 5px; color: #e8d4b8; font-size: 10px; }
-.player-close { display: grid; width: 25px; height: 25px; place-items: center; border: 0; background: transparent; color: #d7d3d4; cursor: pointer; }
-.youtube-player-popover iframe { display: block; width: 200px; height: 200px; border: 0; background: #05070d; }
+.volume-slider { width: 74px; }
+.volume-slider input { width: 100%; accent-color: var(--gold); }
 
 .intro-screen { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 110px 24px 75px; text-align: center; background: radial-gradient(ellipse at 51% 47%, rgba(12, 17, 34, .2) 0%, rgba(7, 10, 22, .15) 31%, rgba(6, 9, 19, .45) 100%); }
 .intro-copy { position: relative; z-index: 2; width: min(100%, 700px); }
@@ -188,7 +186,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .toolbar-button { width: 34px; height: 34px; justify-content: center; border: 1px solid rgba(237, 222, 201, .16); border-radius: 50%; }
   .toolbar-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .icon-button { width: 34px; height: 34px; }
-  .youtube-player-popover { top: max(58px, calc(env(safe-area-inset-top) + 58px)); right: max(12px, env(safe-area-inset-right)); }
+  .volume-slider { display: block; width: 42px; }
   .intro-screen { padding: 85px 20px 54px; }
   .intro-copy h1 { font-size: clamp(55px, 15vw, 77px); }
   .intro-subtitle { max-width: 250px; margin: 17px auto 25px; font-size: 12px; line-height: 1.7; }

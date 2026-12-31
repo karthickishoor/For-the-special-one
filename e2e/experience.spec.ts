@@ -51,12 +51,14 @@ test('local photos are available and a restored launch opens the captioned video
 
 test('sound control opens a compact visible YouTube player after a click', async ({ page }) => {
   await page.goto('?preview=after');
-  await page.getByRole('button', { name: 'Play Annakiliye on YouTube' }).click();
-  const player = page.locator('iframe[title="Annakiliye YouTube player"]');
-  await expect(player).toBeVisible();
-  await expect(player).toHaveAttribute('width', '200');
-  await expect(player).toHaveAttribute('height', '200');
-  await expect(player).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/QTLiVG2ln-k\?autoplay=1/);
+  const playButton = page.getByRole('button', { name: 'Play Annakiliye' });
+  await playButton.click();
+  await expect(page.getByRole('button', { name: 'Pause Annakiliye' })).toBeVisible();
+  await expect(page.getByRole('slider', { name: 'Song volume' })).toBeVisible();
+  const mediaStatus = await page.evaluate(async () => (await fetch('/For-the-special-one/audio/anakiliye.mp3', { method: 'HEAD' })).status);
+  expect(mediaStatus).toBe(200);
+  await page.getByRole('button', { name: 'Pause Annakiliye' }).click();
+  await expect(page.getByRole('button', { name: 'Play Annakiliye' })).toBeVisible();
 });
 
 test('layout has no horizontal overflow across supported viewport widths', async ({ page }) => {

@@ -28,4 +28,5 @@ export const personalization = {
   ],
   videoPath: 'video/new-year-surprise.mp4',
   videoCaption: 'Happy New Year kuttyyy',
+  audioSrc: 'audio/anakiliye.mp3'
 } as const;

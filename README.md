@@ -20,7 +20,7 @@ The preview parameter is disabled in production. The real target is January 1, 2
 
 Edit `src/config/personalization.ts` to change the displayed name, intro, letter, compliments, target timezone, and target instant (`2026-12-31T18:30:00.000Z` is midnight IST). Gallery photos are stored in `public/memories/` and listed in `galleryImages`; the five supplied images are already included. The supplied surprise video is in `public/video/new-year-surprise.mp4`, and its caption is configurable as `videoCaption`. It opens and starts muted when the lantern's ascent finishes; the viewer can turn sound on. Wishes stay in this browser's local storage and are not sent to a service.
 
-The sound button opens a compact, visible 200 × 200 YouTube player for the supplied track. Playback begins only after the visitor clicks the button; YouTube controls remain available in the player.
+The sound button plays the authorized recording bundled at `public/audio/anakiliye.mp3`; visitors can pause it and adjust its volume. Playback starts only after they click the sound button.
 
 ## Verify and build
 
