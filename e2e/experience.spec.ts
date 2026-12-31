@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test('pre-New-Year preview shows a positive countdown and usable wishes form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('?preview=before');
+  await page.getByRole('button', { name: 'Enter My Little World' }).click();
+  await expect(page.getByRole('region', { name: 'Countdown to New Year 2027' })).toBeVisible();
+  await page.getByRole('button', { name: 'Write a wish for us' }).click();
+  await page.getByLabel('Something for us').fill('See the northern lights');
+  await page.getByRole('button', { name: 'Place my wishes' }).click();
+  await expect(page.getByRole('button', { name: 'Light my lantern' })).toBeVisible();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('for-you-2027-experience') || '{}'));
+  expect(saved.wishes.forUs).toBe('See the northern lights');
+  expect(saved.wishesPlaced).toBe(true);
+});
+
+test('post-New-Year preview never shows countdown and lights immediately', async ({ page }) => {
+  await page.goto('?preview=after');
+  await page.getByRole('button', { name: 'Enter My Little World' }).click();
+  await expect(page.getByRole('heading', { name: /Happy New Year 2027/ })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Countdown to New Year 2027' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Write a little wish' }).click();
+  await page.getByLabel('A wish for yourself').fill('More brave beginnings');
+  await page.getByRole('button', { name: 'Place my wishes' }).click();
+  await page.getByRole('button', { name: 'Light my lantern' }).click();
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('for-you-2027-experience') || '{}'));
+  expect(saved.lanternLit).toBe(true);
+  expect(saved.launched).toBe(true);
+});
+
+test('layout has no horizontal overflow across supported viewport widths', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('?preview=after');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow, `horizontal overflow at ${width}x${height}`).toBe(false);
+  }
+});
