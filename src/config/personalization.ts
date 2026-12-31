@@ -28,5 +28,4 @@ export const personalization = {
   ],
   videoPath: 'video/new-year-surprise.mp4',
   videoCaption: 'Happy New Year kuttyyy',
-  audioSrc: '' as string
 } as const;

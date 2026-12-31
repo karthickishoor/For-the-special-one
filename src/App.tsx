@@ -1,12 +1,11 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Heart, Images, Mail, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { ArrowUpRight, Heart, Images, Mail, Sparkles, X, Youtube } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import type { Clock } from './lib/newYearClock';
 import { createPreviewClock, getCountdownParts, NEW_YEAR_2027, synchronizeClock } from './lib/newYearClock';
 import { personalization } from './config/personalization';
 import { useExperienceStore } from './store/experienceStore';
 import type { Wishes } from './store/experienceStore';
-import { useAmbientAudio } from './hooks/useAmbientAudio';
 
 const SkyScene = lazy(() => import('./scene/SkyScene'));
 const WishComposer = lazy(() => import('./components/WishComposer'));
@@ -42,17 +41,37 @@ function Countdown({ clock }: { clock: Clock }) {
   </section>;
 }
 
-function AudioControl({ enabled, volume, onToggle, onVolume }: {
-  enabled: boolean;
-  volume: number;
-  onToggle: () => void;
-  onVolume: (volume: number) => void;
-}) {
+function AudioControl() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
+
   return <div className="audio-control">
-    <button className="icon-button" type="button" onClick={onToggle} aria-label={enabled ? 'Mute ambient sound' : 'Play ambient sound'} title={enabled ? 'Mute ambient sound' : 'Play ambient sound'}>
-      {enabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
+    <button className="icon-button" type="button" onClick={() => setOpen((current) => !current)} aria-label={open ? 'Close song player' : 'Play Annakiliye on YouTube'} title={open ? 'Close song player' : 'Play Annakiliye on YouTube'} aria-expanded={open}>
+      <Youtube size={17} />
     </button>
-    {enabled && <label className="volume-slider"><span className="sr-only">Ambient sound volume</span><input type="range" min="0" max="1" step="0.01" value={volume} onChange={(event) => onVolume(Number(event.target.value))} /></label>}
+    {open && <div className="youtube-player-popover" role="region" aria-label="Annakiliye YouTube player">
+      <div className="youtube-player-heading">
+        <span>Annakiliye</span>
+        <button className="player-close" type="button" onClick={() => setOpen(false)} aria-label="Close YouTube player"><X size={15} /></button>
+      </div>
+      <iframe
+        title="Annakiliye YouTube player"
+        width="200"
+        height="200"
+        src="https://www.youtube-nocookie.com/embed/QTLiVG2ln-k?autoplay=1&playsinline=1&rel=0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+      />
+    </div>}
   </div>;
 }
 
@@ -80,7 +99,6 @@ export default function App() {
   const [clockPreview, setClockPreview] = useState('');
   const clockRef = useRef<Clock>(Date.now);
   const wishTimer = useRef<number | undefined>(undefined);
-  const audio = useAmbientAudio();
   const getCurrentTime = useCallback(() => clockRef.current(), []);
   const ascending = stage === 'LANTERN_ASCENDING';
   const celebration = stage === 'CELEBRATION';
@@ -176,7 +194,7 @@ export default function App() {
       <div className="top-actions">
         <button className="toolbar-button" type="button" onClick={() => setGalleryOpen(true)}><Images size={15} /><span>Memories</span></button>
         <button className="toolbar-button" type="button" onClick={() => setLetterOpen(true)}><Mail size={15} /><span>A little note</span></button>
-        <AudioControl enabled={audio.enabled} volume={audio.volume} onToggle={() => void audio.toggle()} onVolume={audio.changeVolume} />
+        <AudioControl />
       </div>
     </header>
 

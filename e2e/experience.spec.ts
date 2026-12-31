@@ -49,6 +49,16 @@ test('local photos are available and a restored launch opens the captioned video
   await expect.poll(() => page.locator('.memory-grid img').evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
 });
 
+test('sound control opens a compact visible YouTube player after a click', async ({ page }) => {
+  await page.goto('?preview=after');
+  await page.getByRole('button', { name: 'Play Annakiliye on YouTube' }).click();
+  const player = page.locator('iframe[title="Annakiliye YouTube player"]');
+  await expect(player).toBeVisible();
+  await expect(player).toHaveAttribute('width', '200');
+  await expect(player).toHaveAttribute('height', '200');
+  await expect(player).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/QTLiVG2ln-k\?autoplay=1/);
+});
+
 test('layout has no horizontal overflow across supported viewport widths', async ({ page }) => {
   for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
